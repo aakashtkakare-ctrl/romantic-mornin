@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Princess 💖</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+body{
+height:100vh;
+overflow:hidden;
+color:white;
+background:
+linear-gradient(135deg,rgba(255,120,150,.6),rgba(120,180,255,.6)),
+url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2000&auto=format&fit=crop") center/cover no-repeat;
+}
+
+/* screens */
+.screen{
+position:absolute;
+top:0;left:0;
+width:100%;height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+backdrop-filter:blur(3px);
+}
+.active{display:flex;animation:fade .7s;}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+h1{font-size:40px;margin:15px;text-shadow:0 0 15px pink;}
+p{font-size:20px;max-width:600px}
+
+button{
+padding:14px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+margin:10px;
+cursor:pointer;
+background:#ff2e63;
+color:white;
+box-shadow:0 0 15px rgba(255,0,100,.6);
+}
+button:hover{transform:scale(1.1)}
+
+#noBtn{position:absolute}
+
+/* hearts rain */
+.heart{
+position:absolute;
+font-size:22px;
+animation:fall linear infinite;
+}
+@keyframes fall{
+0%{transform:translateY(-10vh);opacity:1}
+100%{transform:translateY(110vh);opacity:0}
+}
+
+/* confetti */
+.confetti{
+position:absolute;
+width:10px;height:10px;
+animation:confetti 2s linear infinite;
+}
+@keyframes confetti{
+0%{transform:translateY(-10vh) rotate(0)}
+100%{transform:translateY(110vh) rotate(360deg)}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4e6e0c2d1e.mp3?filename=romantic-love-ambient-110858.mp3" type="audio/mp3">
+</audio>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+
+<h1>Please Sorry… Man Jao Na 😭💔</h1>
+
+<!-- CRYING BEAR TENOR GIF -->
+<div class="tenor-gif-embed"
+data-postid="27417084"
+data-share-method="host"
+data-width="250"></div>
+
+<div>
+<button onclick="goYes()">YES</button>
+<button id="noBtn">NO</button>
+</div>
+
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+
+<h1>Pakaa Maaf Kiya Na? 🥺❤️</h1>
+
+<input id="yesInput" placeholder="Type YES">
+<button onclick="checkYes()">Submit</button>
+
+</div>
+
+<!-- SCREEN 3 FINAL -->
+<div class="screen" id="s3">
+
+<h1>I Love You Forever 💖</h1>
+
+<!-- KISSING TENOR GIFS -->
+<div style="position:absolute;top:20%;left:15%;">
+<div class="tenor-gif-embed"
+data-postid="14190082913243615731"
+data-share-method="host"
+data-width="200"></div>
+</div>
+
+<div style="position:absolute;top:50%;left:60%;">
+<div class="tenor-gif-embed"
+data-postid="6470473791690227657"
+data-share-method="host"
+data-width="200"></div>
+</div>
+
+</div>
+
+<script async src="https://tenor.com/embed.js"></script>
+
+<script>
+
+/* hearts rain */
+for(let i=0;i<30;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=3+Math.random()*4+"s";
+document.body.appendChild(h);
+}
+
+/* runaway NO button */
+const noBtn=document.getElementById("noBtn");
+noBtn.onmouseover=()=>{
+noBtn.style.top=Math.random()*80+"%";
+noBtn.style.left=Math.random()*80+"%";
+}
+
+/* screen switch */
+function goYes(){
+show("s2");
+}
+
+function show(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function checkYes(){
+let val=document.getElementById("yesInput").value.toLowerCase();
+if(val==="yes"){
+show("s3");
+confettiBlast();
+}else{
+alert("ONLY YES 😭");
+}
+}
+
+/* confetti */
+function confettiBlast(){
+for(let i=0;i<60;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"%";
+c.style.background=["gold","pink","white"][Math.floor(Math.random()*3)];
+document.body.appendChild(c);
+}
+}
+
+</script>
+
+</body>
+</html>
